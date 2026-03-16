@@ -2,7 +2,7 @@
 
 ## 🛠 Технологии
 - Python 3.11
-- aiogram 3.0
+- aiogram 3
 - SQLAlchemy
 
 ## 🚀 Функционал
