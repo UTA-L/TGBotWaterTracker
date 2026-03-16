@@ -11,7 +11,7 @@ class Base(AsyncAttrs, DeclarativeBase):
     pass
 
 
-class UserBase(Base):
+class UserBase(Base):  # модель бд
     __tablename__ = 'users'
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -19,6 +19,6 @@ class UserBase(Base):
     timing: Mapped[str] = mapped_column(String(10), nullable=True)
 
 
-async def async_main():
+async def async_main():  # создание бд
     async with engine.begin() as tbd:
         await tbd.run_sync(Base.metadata.create_all)

@@ -16,7 +16,7 @@ from aiogram import Bot
 bot = Bot(token=TOKEN)
 
 
-async def send_reminder(user_id):
+async def send_reminder(user_id):  # отправка напоминаний
     while True:
         now = datetime.datetime.now()
         reminder_time = await rq.get_timing(user_id)
@@ -32,10 +32,10 @@ async def send_reminder(user_id):
             break
 
 
-Tasks = {}
+Tasks = {}  # словарь с корутинами отправки напоминаний
 
 
-async def loading_bot_reminds():
+async def loading_bot_reminds():  # запуск корутин отправки напоминаний при запуске бота
     table = await rq.get_table()
     for user_id in table:
         task = asyncio.create_task(send_reminder(user_id))
